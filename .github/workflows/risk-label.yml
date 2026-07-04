@@ -1,0 +1,11 @@
+# 薄壳 caller(#446 批6-B)——issue form 风险 dropdown → L1-L4 标签(喂 risk-classify)。
+name: risk-label (caller)
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  issues: write
+jobs:
+  call:
+    uses: zynovexllc/zynovex-company-os/.github/workflows/risk-label.yml@main
+    secrets: inherit

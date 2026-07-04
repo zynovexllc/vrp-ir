@@ -1,0 +1,12 @@
+# 薄壳 caller(#446 批6-B)——策略 SSOT=中枢 governance/policy(reusable 内钉仓检出)。
+name: risk-classify (caller)
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: read
+  issues: read
+jobs:
+  call:
+    uses: zynovexllc/zynovex-company-os/.github/workflows/risk-classify.yml@main
+    secrets: inherit
