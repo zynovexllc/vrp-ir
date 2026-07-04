@@ -1,0 +1,12 @@
+# issue-labeler 正则映射(risk-label.yml):模板 dropdown 选择 → L1-L4 标签。
+# 锚定 issue form 渲染片段(「### 风险等级(hitl-policy)」标题后紧跟的选项行),
+# 防任意正文行首出现同样文本被误打标;另有 job 级 agent-task 标签 guard 双保险。
+# 注意:半角括号须转义(JS 正则捕获组语义)——#428 端到端实证修复(未转义恒不匹配)。
+L1:
+  - '### 风险等级\(hitl-policy\)\s+L1 - 草稿'
+L2:
+  - '### 风险等级\(hitl-policy\)\s+L2 - 可逆执行'
+L3:
+  - '### 风险等级\(hitl-policy\)\s+L3 - 高影响'
+L4:
+  - '### 风险等级\(hitl-policy\)\s+L4 - 禁止自治'
