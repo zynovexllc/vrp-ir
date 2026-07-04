@@ -1,0 +1,12 @@
+# 薄壳 caller(#446 批6-B)——逻辑单点=中枢 reusable workflow(ADR-0037/决策169)。
+# vars/secrets 取本仓(DEV_DISPATCH_ENABLED/DEV_DISPATCH_TOKEN);急停=关本仓变量。
+name: dev-dispatch (caller)
+on:
+  issues:
+    types: [labeled, reopened]
+permissions:
+  issues: read
+jobs:
+  call:
+    uses: zynovexllc/zynovex-company-os/.github/workflows/dev-dispatch.yml@main
+    secrets: inherit
