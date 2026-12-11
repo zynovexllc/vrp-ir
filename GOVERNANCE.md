@@ -1,5 +1,10 @@
 # Governance
 
+> **Project status (December 2026):** `vrp-ir` is no longer actively developed and the
+> repository is archived (read-only). The code and the published PyPI releases remain
+> available under Apache-2.0. The commercial AegisTwin product mentioned in older
+> documents has been discontinued and is not offered.
+
 This document describes how `vrp-ir` is governed: what it is, who decides, and
 the standards a contribution must meet. It exists so contributors know what to
 expect and so the project stays trustworthy.

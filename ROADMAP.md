@@ -1,5 +1,10 @@
 # Roadmap
 
+> **Project status (December 2026):** `vrp-ir` is no longer actively developed and the
+> repository is archived (read-only). The code and the published PyPI releases remain
+> available under Apache-2.0. The commercial AegisTwin product mentioned in older
+> documents has been discontinued and is not offered.
+
 This roadmap describes **direction and priorities**, organized as **Now / Next /
 Later**. It deliberately does **not** promise dates or guarantee that a specific
 feature ships in a specific release. Released versions follow SemVer; the
@@ -94,7 +99,7 @@ Theme: **Rule & parser maturity.** Direction only — explicitly not a commitmen
 - Private corpora, managed pipelines, and SLA-backed support.
 
 The OSS project ships **mechanisms and publicly verifiable checks**; it does not
-ship proprietary content. See [`docs/commercial.md`](docs/commercial.md).
+ship proprietary content.
 
 ## A note on standards and compliance
 
