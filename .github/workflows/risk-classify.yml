@@ -1,4 +1,5 @@
-# 薄壳 caller(#446 批6-B)——策略 SSOT=中枢 governance/policy(reusable 内钉仓检出)。
+# Thin caller (#446 batch 6-B) -- policy SSOT = central governance/policy
+# (checked out from a pinned repo inside the reusable workflow).
 name: risk-classify (caller)
 on:
   issues:

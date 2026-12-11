@@ -1,5 +1,7 @@
-# 薄壳 caller(#446 批6-B)——逻辑单点=中枢 reusable workflow(ADR-0037/决策169)。
-# vars/secrets 取本仓(DEV_DISPATCH_ENABLED/DEV_DISPATCH_TOKEN);急停=关本仓变量。
+# Thin caller (#446 batch 6-B) -- single source of logic = the central reusable
+# workflow (ADR-0037 / decision 169).
+# vars/secrets come from this repo (DEV_DISPATCH_ENABLED / DEV_DISPATCH_TOKEN);
+# emergency stop = turn off this repo's variable.
 name: dev-dispatch (caller)
 on:
   issues:

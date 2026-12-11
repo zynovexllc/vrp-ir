@@ -40,7 +40,7 @@ Prefer a small reproducer over a full device config:
 sysname FW-EDGE-01
 #
 interface GigabitEthernet0/0/1
- description 上联核心-示例
+ description uplink-to-core-example
  ip address 192.0.2.1 255.255.255.0
 #
 security-policy

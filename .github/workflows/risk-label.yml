@@ -1,4 +1,5 @@
-# 薄壳 caller(#446 批6-B)——issue form 风险 dropdown → L1-L4 标签(喂 risk-classify)。
+# Thin caller (#446 batch 6-B) -- issue-form risk dropdown -> L1-L4 label
+# (feeds risk-classify).
 name: risk-label (caller)
 on:
   issues:

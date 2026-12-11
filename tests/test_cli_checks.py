@@ -18,7 +18,7 @@ class TestListAndExplain(unittest.TestCase):
         info = explain_check("FW-MGMT-TELNET")
         self.assertEqual(info["check_id"], "FW-MGMT-TELNET")
         self.assertTrue(info["intent"])
-        self.assertTrue(any(r["framework"] == "等保" for r in info["references"]))
+        self.assertTrue(any(r["framework"] == "MLPS" for r in info["references"]))
 
     def test_explain_unknown_check(self):
         self.assertIsNone(explain_check("NOPE"))
@@ -43,7 +43,7 @@ class TestCli(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn("FW-MGMT-TELNET", out)
         self.assertIn("Advisory references", out)
-        self.assertIn("等保", out)
+        self.assertIn("MLPS", out)
 
     def test_cli_explain_unknown_returns_2(self):
         out, err = io.StringIO(), io.StringIO()

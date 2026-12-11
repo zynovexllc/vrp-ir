@@ -15,9 +15,9 @@ class TestStandardsAnchoring(unittest.TestCase):
                  if x.check_id == "FW-MGMT-TELNET")
         self.assertTrue(f.references)
         frameworks = {r.framework for r in f.references}
-        self.assertIn("等保", frameworks)
-        levels = {r.level for r in f.references if r.framework == "等保"}
-        self.assertEqual(levels, {"三级", "四级"})
+        self.assertIn("MLPS", frameworks)
+        levels = {r.level for r in f.references if r.framework == "MLPS"}
+        self.assertEqual(levels, {"Level 3", "Level 4"})
 
     def test_references_are_advisory_and_unverified_no_clause_numbers(self):
         f = next(x for x in run_checks(_telnet_cfg()).findings
@@ -47,7 +47,7 @@ class TestStandardsAnchoring(unittest.TestCase):
         self.assertIn("not** a compliance certification", md)
 
     def test_standardref_defaults(self):
-        r = StandardRef("等保", "远程管理：禁用明文管理协议", level="三级")
+        r = StandardRef("MLPS", "Remote management: disable cleartext management protocols", level="Level 3")
         self.assertTrue(r.advisory_only)
         self.assertFalse(r.manual_verified)
 

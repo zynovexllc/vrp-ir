@@ -55,13 +55,14 @@ class StandardRef:
 
     This is never a certification or compliance claim. ``control`` is a
     control-domain description (e.g. "encrypted remote management"), **not** a
-    fabricated clause number. For frameworks like 等保 (MLPS), ``level`` records
-    the grading (e.g. "三级" / "四级"). A mapping is only treated as definitive
-    once a human verifies it against the standard text (``manual_verified``).
+    fabricated clause number. For frameworks like MLPS (China Multi-Level
+    Protection Scheme), ``level`` records the grading (e.g. "Level 3" /
+    "Level 4"). A mapping is only treated as definitive once a human verifies
+    it against the standard text (``manual_verified``).
     """
-    framework: str                     # e.g. "等保", "CIS-style", "Huawei-hardening"
+    framework: str                     # e.g. "MLPS", "CIS-style", "Huawei-hardening"
     control: str                       # control-domain description (NOT a clause id)
-    level: Optional[str] = None        # e.g. "三级" / "四级" for 等保
+    level: Optional[str] = None        # e.g. "Level 3" / "Level 4" for MLPS
     advisory_only: bool = True
     manual_verified: bool = False
     note: Optional[str] = None
@@ -573,49 +574,49 @@ def _check_ntp_missing(cfg: VrpConfig) -> Iterable[Finding]:
                   "parsed in a config that otherwise has device-level facts.")
 
 
-def _dengbao(control: str) -> List[StandardRef]:
-    # 等保 (MLPS) is graded by level; Level 3 is the common acceptance bar, Level 4
-    # is critical infrastructure. These are advisory control-domain descriptions —
+def _mlps(control: str) -> List[StandardRef]:
+    # MLPS (China Multi-Level Protection Scheme) is graded by level; Level 3 is
+    # the common acceptance bar, Level 4 is critical infrastructure. These are advisory control-domain descriptions —
     # NOT clause numbers — and remain manual_verified=False pending expert review.
-    return [StandardRef("等保", control, level="三级"),
-            StandardRef("等保", control, level="四级")]
+    return [StandardRef("MLPS", control, level="Level 3"),
+            StandardRef("MLPS", control, level="Level 4")]
 
 
 # Advisory mapping: check id -> publicly citable control domains. Advisory only,
 # never a certification claim; clause numbers are intentionally absent until a
 # human verifies them against the standard text.
 CHECK_REFERENCES: Dict[str, List[StandardRef]] = {
-    "FW-DEFAULT-DENY": _dengbao("访问控制：默认拒绝未匹配流量") + [
+    "FW-DEFAULT-DENY": _mlps("Access control: deny unmatched traffic by default") + [
         StandardRef("CIS-style", "Default-deny on unmatched traffic")],
-    "FW-PERMIT-SCOPE": _dengbao("访问控制：按最小权限收敛放通范围") + [
+    "FW-PERMIT-SCOPE": _mlps("Access control: narrow permit rules to least privilege") + [
         StandardRef("CIS-style", "Least-privilege permit rules")],
-    "FW-MGMT-TELNET": _dengbao("远程管理：禁用明文管理协议") + [
+    "FW-MGMT-TELNET": _mlps("Remote management: disable cleartext management protocols") + [
         StandardRef("Huawei-hardening", "Disable Telnet; use STelnet/SSH")],
-    "FW-MGMT-HTTP": _dengbao("远程管理：禁用明文管理协议") + [
+    "FW-MGMT-HTTP": _mlps("Remote management: disable cleartext management protocols") + [
         StandardRef("Huawei-hardening", "Disable HTTP; use HTTPS")],
-    "FW-MGMT-VTY-TELNET": _dengbao("远程管理：管理线路仅用加密协议") + [
+    "FW-MGMT-VTY-TELNET": _mlps("Remote management: allow only encrypted protocols on management lines") + [
         StandardRef("Huawei-hardening", "VTY protocol inbound ssh only")],
-    "FW-MGMT-VTY-NO-ACL": _dengbao("远程管理：限制管理访问源地址") + [
+    "FW-MGMT-VTY-NO-ACL": _mlps("Remote management: restrict management access source addresses") + [
         StandardRef("CIS-style", "Restrict management-plane source addresses")],
-    "FW-SSH-WEAK-CIPHER": _dengbao("密码算法：禁用弱加密算法") + [
+    "FW-SSH-WEAK-CIPHER": _mlps("Cryptographic algorithms: disable weak ciphers") + [
         StandardRef("CIS-style", "Disable CBC-mode/DES ciphers; use CTR/GCM")],
-    "FW-SNMP-WEAK-COMMUNITY": _dengbao("凭据安全：禁用默认/弱 SNMP 团体字") + [
+    "FW-SNMP-WEAK-COMMUNITY": _mlps("Credential security: no default/weak SNMP community strings") + [
         StandardRef("CIS-style", "No default SNMP community strings")],
-    "FW-SNMP-V3": _dengbao("SNMP 安全：使用 v3 鉴别与加密，禁用 v1/v2c") + [
+    "FW-SNMP-V3": _mlps("SNMP security: use v3 authentication and encryption; disable v1/v2c") + [
         StandardRef("CIS-style", "Use SNMPv3 with auth+privacy; disable v1/v2c")],
-    "FW-AAA-LOCAL-USER-TELNET": _dengbao("身份鉴别：账户不授予明文服务") + [
+    "FW-AAA-LOCAL-USER-TELNET": _mlps("Identity authentication: do not grant cleartext services to accounts") + [
         StandardRef("Huawei-hardening", "Do not grant Telnet service-type")],
-    "FW-AAA-PASSWORD-EXPIRE-DISABLED": _dengbao("身份鉴别：口令应定期更换") + [
+    "FW-AAA-PASSWORD-EXPIRE-DISABLED": _mlps("Identity authentication: passwords should be changed periodically") + [
         StandardRef("Huawei-hardening", "Avoid 'password expire 0' in local AAA password policy")],
-    "FW-AAA-PASSWORD-ALERT-DISABLED": _dengbao("身份鉴别：口令到期前应提醒更换") + [
+    "FW-AAA-PASSWORD-ALERT-DISABLED": _mlps("Identity authentication: warn users before password expiry") + [
         StandardRef("Huawei-hardening", "Avoid 'password alert before-expire 0' in local AAA password policy")],
-    "FW-AAA-PASSWORD-INITIAL-CHANGE-DISABLED": _dengbao("身份鉴别：初始口令登录后应提示修改") + [
+    "FW-AAA-PASSWORD-INITIAL-CHANGE-DISABLED": _mlps("Identity authentication: prompt to change the initial password after first login") + [
         StandardRef("Huawei-hardening", "Do not disable initial-password change prompting")],
-    "FW-AAA-PASSWORD-HISTORY-DISABLED": _dengbao("身份鉴别：应防止历史口令重复使用") + [
+    "FW-AAA-PASSWORD-HISTORY-DISABLED": _mlps("Identity authentication: prevent reuse of previous passwords") + [
         StandardRef("Huawei-hardening", "Do not set 'password history record number 0'")],
-    "FW-AAA-PASSWORD-COMPLEXITY-DISABLED": _dengbao("身份鉴别：口令应满足复杂度要求") + [
+    "FW-AAA-PASSWORD-COMPLEXITY-DISABLED": _mlps("Identity authentication: passwords must meet complexity requirements") + [
         StandardRef("Huawei-hardening", "Do not disable user-password complexity-check")],
-    "FW-NTP-MISSING": _dengbao("时间同步：配置可信 NTP 以保证日志可追溯") + [
+    "FW-NTP-MISSING": _mlps("Time synchronisation: configure trusted NTP so logs stay traceable") + [
         StandardRef("CIS-style", "Configure trusted NTP for log correlation")],
 }
 

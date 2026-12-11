@@ -71,7 +71,7 @@ class TestFwSnmpV3(unittest.TestCase):
     def test_references_present(self):
         cfg = parse_text("snmp-agent sys-info version v2c\n")
         f = next(x for x in self._v3(cfg))
-        self.assertTrue(any(r.framework == "等保" for r in f.references))
+        self.assertTrue(any(r.framework == "MLPS" for r in f.references))
 
 
 if __name__ == "__main__":
