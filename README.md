@@ -7,6 +7,11 @@
 
 **Source-traceable structured IR for Huawei VRP configurations.**
 
+> **Project status (December 2026):** `vrp-ir` is no longer actively developed and the
+> repository is archived (read-only). The code and the published PyPI releases remain
+> available under Apache-2.0. The commercial AegisTwin product mentioned in older
+> documents has been discontinued and is not offered.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/zynovexllc/vrp-ir/main/docs/demo/demo.gif"
        alt="vrp-ir: parse a Huawei config with field-level provenance, then run a line-cited security audit"
@@ -34,11 +39,6 @@ Huawei VRP .cfg  ──►  structured IR  ──►  every field knows its sour
 > policy, coverage transparency, advisory standards anchoring, SARIF/JUnit
 > output, a check registry, and `vrp-ir checks` / `vrp-ir explain`. Roadmap
 > below.
-
-> 💼 **Commercial** — `vrp-ir` is the open core of **AegisTwin**, a Huawei
-> security-integration **acceptance** workbench. Need customer-grade acceptance
-> reports, a readiness review, or multi-vendor coverage? See
-> [Commercial / support](#commercial--support).
 
 ## Why this exists (the gap)
 
@@ -186,25 +186,8 @@ releases delivered the trust-foundation and evidence-interop batches; the next
 active work is corpus-driven parser hardening / coverage breadth, followed by a
 1.0 stability contract that freezes the IR schema and check-id catalogue.
 
-See **[GOVERNANCE.md](GOVERNANCE.md)** for how the project is run and the
-open-core boundary with AegisTwin.
-
-## Commercial / support
-
-`vrp-ir` is free and open source (Apache-2.0), and it stays that way.
-
-It is the **open core of AegisTwin** — an acceptance workbench for carrier and
-data-center security integration (HLD/LLD → traceable topology → acceptance
-advisor → evidence chain → sign-off report). If you liked `vrp-ir`, AegisTwin
-**builds on top of it** for teams that deliver acceptance at scale: Huawei
-security-device coverage (USG / WAF / AntiDDoS / 4A), HLD/LLD → traceable
-acceptance test cases, and customer-grade, auditable reports (incl. MLPS /
-carrier formats).
-
-See the **[open-source vs. commercial comparison](docs/commercial.md)**.
-
-**Talk to us** about a paid workflow review or a design-partner pilot →
-**support@zynovexllc.com**.
+Development is paused (see the project status note at the top); the roadmap is
+kept for reference only. See **[GOVERNANCE.md](GOVERNANCE.md)**.
 
 ## Contributing
 
