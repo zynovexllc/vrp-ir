@@ -7,6 +7,10 @@ from vrp_ir import parse_file, parse_text
 
 SAMPLE = os.path.join(os.path.dirname(os.path.dirname(__file__)), "examples", "sample-vrp.cfg")
 SAMPLE_USG = os.path.join(os.path.dirname(os.path.dirname(__file__)), "examples", "sample-usg.cfg")
+# This fixture intentionally holds non-ASCII (Chinese) device input: real Huawei
+# configs contain it, so the parser must keep decoding it correctly.
+NON_ASCII_FIXTURE = os.path.join(
+    os.path.dirname(__file__), "fixtures", "mgmt-plane-cn.cfg")
 
 
 class TestParser(unittest.TestCase):
@@ -25,19 +29,18 @@ class TestParser(unittest.TestCase):
         self.assertEqual(cfg.hostname.value, "BOM-FW")
 
     def test_parse_file_accepts_gb18030_chinese_config(self):
-        path = self._write_temp_config(
-            "sysname 防火墙\n"
-            "interface GigabitEthernet0/0/1\n"
-            " description 上联核心\n"
-            "#\n",
-            encoding="gb18030",
-        )
+        expected = parse_file(NON_ASCII_FIXTURE)
+        self.assertFalse(expected.hostname.value.isascii())
+        with open(NON_ASCII_FIXTURE, encoding="utf-8") as f:
+            path = self._write_temp_config(f.read(), encoding="gb18030")
 
         cfg = parse_file(path)
 
-        self.assertEqual(cfg.hostname.value, "防火墙")
-        self.assertEqual(cfg.interfaces[0].description.value, "上联核心")
-        self.assertIn("上联核心", cfg.interfaces[0].description.source.raw)
+        self.assertEqual(cfg.hostname.value, expected.hostname.value)
+        description = cfg.interfaces[0].description.value
+        self.assertFalse(description.isascii())
+        self.assertEqual(description, expected.interfaces[0].description.value)
+        self.assertIn(description, cfg.interfaces[0].description.source.raw)
 
     def test_parse_text_tracks_unparsed_top_level_and_body_lines(self):
         cfg = parse_text(

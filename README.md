@@ -172,8 +172,8 @@ auth+priv, and missing NTP. See a full rendered report at
   and missing NTP. ✅
 - **v0.8:** **Trust foundation** — evidence policy ("no source, no claim"),
   richer report + coverage transparency, de-identified golden corpus with a
-  zero-false-negative gate, and advisory standards anchoring (incl. 等保 Level
-  3 / Level 4 advisory references). ✅
+  zero-false-negative gate, and advisory standards anchoring (incl. MLPS (China Multi-Level Protection Scheme)
+  Level 3 / Level 4 advisory references). ✅
 - **v0.9:** **Evidence interop** — SARIF / JUnit output, `vrp-ir checks`,
   `vrp-ir explain <CHECK_ID>`, a structured check registry, and SNMPv3
   parsing + audit. ✅

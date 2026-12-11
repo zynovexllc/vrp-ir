@@ -27,8 +27,8 @@ it depends on.
 1. **Evidence correctness / trust** — every parser and audit output is traceable
    and reproducible; honest coverage; explicit handling of "not checked".
 2. **Standards anchoring (advisory, level-aware)** — map checks to publicly
-   citable baselines (vendor hardening, CIS-style, and 等保 *Level 3 / Level 4*
-   relevant clauses) as **advisory references only** — never a certification
+   citable baselines (vendor hardening, CIS-style, and MLPS (China Multi-Level Protection Scheme)
+   *Level 3 / Level 4* relevant clauses) as **advisory references only** — never a certification
    claim.
 3. **Workflow interoperability (CLI / CI)** — make line-cited reports consumable
    by pipelines (e.g. SARIF / JUnit) so audits can gate changes.
@@ -50,7 +50,7 @@ that work visible.
 - **Richer report + coverage transparency**: surface confidence, references,
   rationale, exact source line, and `CHECKED / NA / UNCHECKED` coverage.
 - **Advisory standards anchoring (v0)**: a `framework + level` reference field
-  (等保三级/四级 alongside CIS / vendor baselines), advisory-only, clause numbers
+  (MLPS Level 3/Level 4 alongside CIS / vendor baselines), advisory-only, clause numbers
   manually verified — never fabricated, never a certification claim.
 - **SARIF / JUnit output** (lands only after the evidence fields above).
 
@@ -86,7 +86,7 @@ Theme: **Rule & parser maturity.** Direction only — explicitly not a commitmen
 
 - Multi-vendor abstraction (H3C/Comware, etc.) and extended device families
   (WAF / AntiDDoS / 4A).
-- Deep, curated **等保 Level 3 / Level 4 clause matrices** and other
+- Deep, curated **MLPS Level 3 / Level 4 clause matrices** and other
   certification-grade baseline content.
 - HLD/LLD → traceable acceptance-test-case generation.
 - Customer-grade report templates, sign-off workflow, and the acceptance

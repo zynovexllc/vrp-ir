@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### Changed
+
+* **BREAKING (report values):** standards references for the China Multi-Level
+  Protection Scheme now use English values. `StandardRef.framework` is `"MLPS"`
+  (was the Chinese term for MLPS, `"\u7b49\u4fdd"`) and `StandardRef.level` is
+  `"Level 3"` / `"Level 4"` (was `"\u4e09\u7ea7"` / `"\u56db\u7ea7"`); the
+  `control` descriptions are now English as well. This changes JSON/Markdown/SARIF report output and the `vrp-ir explain` output;
+  consumers matching the old Chinese strings must update.
+* The whole repository (code comments, docs, workflow comments) is now
+  English-only. Chinese device-config input remains covered by
+  `tests/fixtures/*.cfg`.
+
 ## [0.9.0](https://github.com/zynovexllc/vrp-ir/compare/v0.8.0...v0.9.0) (2026-06-25)
 
 
@@ -90,7 +104,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   SARIF 2.1.0 (GitHub/GitLab code scanning, with the cited source line as the
   result location) and JUnit XML (red/green gating aligned with `--strict`).
 - Audit: **advisory standards anchoring** (`StandardRef`). Findings can carry
-  level-aware advisory references (等保 三级/四级 alongside CIS-style / Huawei
+  level-aware advisory references (MLPS Level 3/Level 4 alongside CIS-style / Huawei
   hardening) describing the **control domain only** — no fabricated clause
   numbers, `manual_verified: false` pending expert review, and rendered with an
   explicit "not a certification claim" disclaimer. See

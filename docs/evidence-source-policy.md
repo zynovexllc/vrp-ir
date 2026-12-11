@@ -9,7 +9,7 @@ still create security/accountability risk.
 
 ## 1. Working assumption
 
-For operator / carrier /政企 environments, maintainers should assume:
+For operator / carrier / government-and-enterprise environments, maintainers should assume:
 
 - direct config export is usually **not** the default path,
 - even redacted configs may still expose architecture,
@@ -124,9 +124,9 @@ public or repo promotion.
 
 The repo should **not** treat the following as its default acquisition plan:
 
-- asking operator/政企 contacts to send full or near-full configs,
+- asking operator / government-and-enterprise contacts to send full or near-full configs,
 - assuming friendship or trust overrides internal security policy,
-- assuming "脱敏后就没问题",
+- assuming "it is fine once de-identified",
 - assuming contacts can cleanly explain why they exported even a reduced sample.
 
 Those assumptions are strategically weak and should not drive planning.

@@ -1,12 +1,20 @@
-# issue-labeler 正则映射(risk-label.yml):模板 dropdown 选择 → L1-L4 标签。
-# 锚定 issue form 渲染片段(「### 风险等级(hitl-policy)」标题后紧跟的选项行),
-# 防任意正文行首出现同样文本被误打标;另有 job 级 agent-task 标签 guard 双保险。
-# 注意:半角括号须转义(JS 正则捕获组语义)——#428 端到端实证修复(未转义恒不匹配)。
+# issue-labeler regex mapping (risk-label.yml): template dropdown choice -> L1-L4 label.
+# Each pattern is anchored to the rendered issue-form fragment: the option line
+# that immediately follows the "### <Risk level> (hitl-policy)" heading. This stops
+# the same text at the start of an arbitrary body line from labeling an issue;
+# the job-level agent-task label guard is a second safeguard.
+# The heading and option texts are produced in Chinese by the company-factory
+# issue templates / intake renderer, so they are matched here via \uXXXX regex
+# escapes (the file stays ASCII; the patterns are equivalent to the literal Chinese text):
+#   heading  = "Risk level"   L1 = "Draft"   L2 = "Reversible execution"
+#   L3 = "High impact"   L4 = "No autonomy"
+# Note: literal parentheses must be escaped (JS regex capture-group semantics) --
+# fixed and verified end-to-end in #428 (unescaped parentheses never match).
 L1:
-  - '### 风险等级\(hitl-policy\)\s+L1 - 草稿'
+  - '### \u98ce\u9669\u7b49\u7ea7\(hitl-policy\)\s+L1 - \u8349\u7a3f'
 L2:
-  - '### 风险等级\(hitl-policy\)\s+L2 - 可逆执行'
+  - '### \u98ce\u9669\u7b49\u7ea7\(hitl-policy\)\s+L2 - \u53ef\u9006\u6267\u884c'
 L3:
-  - '### 风险等级\(hitl-policy\)\s+L3 - 高影响'
+  - '### \u98ce\u9669\u7b49\u7ea7\(hitl-policy\)\s+L3 - \u9ad8\u5f71\u54cd'
 L4:
-  - '### 风险等级\(hitl-policy\)\s+L4 - 禁止自治'
+  - '### \u98ce\u9669\u7b49\u7ea7\(hitl-policy\)\s+L4 - \u7981\u6b62\u81ea\u6cbb'
